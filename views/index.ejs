@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="/" class="navbar-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="16 18 22 12 16 6"/>
+        <polyline points="8 6 2 12 8 18"/>
+        <line x1="14" y1="4" x2="10" y2="20"/>
+      </svg>
+      HTTP Headers App
+    </a>
+    <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="navbar-links" id="navbarLinks">
+      <li><a href="/" class="nav-active">Home</a></li>
+      <li><a href="/api/headers" target="_blank">Request Headers in JSON</a></li>
+      <li><a href="/admin">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>HTTP Request Headers</h1>
+      <p class="subtitle">All headers sent by your browser in this request</p>
+    </header>
+
+    <section class="request-info">
+      <h2>Request Info</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="key">Method</td>
+            <td class="value"><span class="badge method"><%= requestInfo.method %></span></td>
+          </tr>
+          <tr>
+            <td class="key">URL</td>
+            <td class="value"><%= requestInfo.url %></td>
+          </tr>
+          <tr>
+            <td class="key">HTTP Version</td>
+            <td class="value">HTTP/<%= requestInfo.httpVersion %></td>
+          </tr>
+          <tr>
+            <td class="key">Client IP</td>
+            <td class="value"><%= requestInfo.ip %></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="headers-section">
+      <h2>Headers <span class="count">(<%= headers.length %>)</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Header Name</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% headers.forEach(function(header) { %>
+          <tr>
+            <td class="key"><%= header.key %></td>
+            <td class="value"><%= header.value %></td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="api-info">
+      <h2>JSON API</h2>
+      <p>Get all headers as JSON at: <a href="/api/headers" target="_blank">/api/headers</a></p>
+    </section>
+
+    <footer>
+      <p>HTTP Headers Viewer &mdash; Built with Node.js, Express &amp; EJS</p>
+    </footer>
+  </div>
+  <script>
+    const toggle = document.getElementById('navbarToggle');
+    const navbar = document.getElementById('navbar');
+    toggle.addEventListener('click', () => {
+      const isOpen = navbar.classList.toggle('navbar-open');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+    document.addEventListener('click', (e) => {
+      if (!navbar.contains(e.target)) {
+        navbar.classList.remove('navbar-open');
+        toggle.setAttribute('aria-expanded', false);
+      }
+    });
+  </script>
+</body>
+</html>

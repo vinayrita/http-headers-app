@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Space</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="admin-body">
+  <nav class="navbar" id="navbar">
+    <a href="/" class="navbar-brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="16 18 22 12 16 6"/>
+        <polyline points="8 6 2 12 8 18"/>
+        <line x1="14" y1="4" x2="10" y2="20"/>
+      </svg>
+      HTTP Headers App
+    </a>
+    <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="navbar-links" id="navbarLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/api/headers" target="_blank">Request Headers in JSON</a></li>
+      <li><a href="/admin" class="nav-active">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="admin-wrapper">
+
+    <div class="admin-card">
+      <div class="admin-shield">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+        </svg>
+      </div>
+
+      <h1 class="admin-heading">
+        You have now reached the <span class="admin-highlight">ADMIN</span> space protected by Cloudflare Tunnel
+      </h1>
+
+      <div class="admin-divider"></div>
+
+      <div class="admin-badges">
+        <span class="badge-pill badge-secure">Secured</span>
+        <span class="badge-pill badge-cf">Cloudflare Tunnel</span>
+        <span class="badge-pill badge-restricted">Restricted Access</span>
+      </div>
+
+      <p class="admin-sub">
+        This area is only accessible through a verified Cloudflare Tunnel connection.
+        Unauthorised access is not permitted.
+      </p>
+
+      <a href="/" class="admin-back-link">&larr; Back to Home</a>
+    </div>
+
+  </div>
+  <script>
+    const toggle = document.getElementById('navbarToggle');
+    const navbar = document.getElementById('navbar');
+    toggle.addEventListener('click', () => {
+      const isOpen = navbar.classList.toggle('navbar-open');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+    document.addEventListener('click', (e) => {
+      if (!navbar.contains(e.target)) {
+        navbar.classList.remove('navbar-open');
+        toggle.setAttribute('aria-expanded', false);
+      }
+    });
+  </script>
+</body>
+</html>
